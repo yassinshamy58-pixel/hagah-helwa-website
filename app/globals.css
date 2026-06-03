@@ -1,0 +1,125 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Haga Helwa Brand Colors */
+  --background: oklch(0.97 0.012 60);          /* warm cream */
+  --foreground: oklch(0.22 0.04 40);            /* rich chocolate brown */
+  --card: oklch(0.99 0.006 60);                 /* near white cream */
+  --card-foreground: oklch(0.22 0.04 40);
+  --popover: oklch(0.99 0.006 60);
+  --popover-foreground: oklch(0.22 0.04 40);
+  --primary: oklch(0.70 0.14 0);               /* soft pink */
+  --primary-foreground: oklch(0.99 0.006 60);
+  --secondary: oklch(0.38 0.06 40);            /* chocolate brown */
+  --secondary-foreground: oklch(0.97 0.012 60);
+  --muted: oklch(0.93 0.02 60);
+  --muted-foreground: oklch(0.50 0.04 40);
+  --accent: oklch(0.88 0.06 30);               /* peach accent */
+  --accent-foreground: oklch(0.22 0.04 40);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.88 0.03 50);
+  --input: oklch(0.88 0.03 50);
+  --ring: oklch(0.70 0.14 0);
+  --radius: 1rem;
+
+  /* Design tokens */
+  --pink: oklch(0.70 0.14 0);
+  --pink-light: oklch(0.88 0.07 0);
+  --brown: oklch(0.38 0.06 40);
+  --cream: oklch(0.97 0.012 60);
+}
+
+@theme inline {
+  --font-sans: 'Cairo', 'Cairo Fallback';
+  --font-serif: 'Playfair Display', 'Playfair Display Fallback';
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-pink: var(--pink);
+  --color-pink-light: var(--pink-light);
+  --color-brown: var(--brown);
+  --color-cream: var(--cream);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Cairo', sans-serif;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--cream);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--pink);
+  border-radius: 10px;
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33% { transform: translateY(-12px) rotate(2deg); }
+  66% { transform: translateY(-6px) rotate(-1deg); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-18px) rotate(3deg); }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.7); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+.animate-sparkle {
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+/* RTL support */
+[dir="rtl"] {
+  text-align: right;
+}
